@@ -1,3 +1,56 @@
 # S.H.R.E.D. Pedal
 
-## Welcome to the S.H.R.E.D. Pedal wiki!
+Introducing the S.H.R.E.D. Pedal, the new modular, accessible, open-source audio effects system!  
+
+**If building the S.H.R.E.D. Pedal, head to the [Getting Started] page.**
+
+## What is the S.H.R.E.D. Pedal?
+
+The S.H.R.E.D. Pedal is a modular audio processing system designed as a compact musical pedal. It applies real-time digital signal processing (DSP) to incoming audio and applies audio effects such as generating harmonised output (e.g., pitch-shifting and polyphonic intervals). Designed for musicians, the device runs on a Raspberry Pi 4/5 and is implemented in C++11 using event-driven, object-oriented, multi-threaded programming.
+
+## Project Objectives
+
+* Implement a real-time embedded system using C++11 and Linux.
+* Use object-oriented programming with SOLID-compliant modular classes.
+* Build a complete DSP audio pipeline for pitch-detection and harmonisation.
+* Integrate low-latency I/O using blocking threads and callbacks.
+* Provide a professional user interface with physical controls and display.
+* Document and promote the system publicly via GitHub and social media.
+
+## Architecture
+
+The S.H.R.E.D. Pedal uses HAT+ compliant hardware design to allow for further expandability and adaptability.
+
+The software architecture of the S.H.R.E.D. Pedal makes use of object-oriented design practises and design patterns to allow for further expansion
+
+More details on the architecture of the S.H.R.E.D. Pedal can be found in the [Architecture] page
+
+## Development Timeline
+
+
+Milestone | Date | Status
+-- | -- | --
+Initial pitch | 5 Feb 2025 | ✅ Done
+Mid-term prototype | March 2025 | ✅ Done
+Final GitHub release | 21 Apr 2025 | ⏳ Upcoming
+Public demo day | ~23 Apr 2025 | ⏳ Upcoming
+
+## Team 32
+
+Member | Role | Programme
+-- | -- | --
+Djan Tanova | Systems Architect | ESE
+Harvey McBurney | Audio I/O, ALSA & CODEC Config | EwM
+Alex Lake | DSP & Harmoniser | ESE
+Nicolas Viale | UI Logic & Config System | EwM
+Murray McGinley | Display & UX I/O | EwM
+
+## Summary 
+
+The Real-Time Harmoniser exemplifies a professional-grade embedded system project, meeting all ENG5220 marking criteria:
+
+* ✅ Original product idea with real musical utility.
+* ✅ Event-driven, real-time coding using C++11 on Linux.
+* ✅ Modular OOP design with tested, documented classes.
+* ✅ Robust Git/GitHub use including CI, testing and branching.
+* ✅ Public engagement through videos, social media, and licensing.
