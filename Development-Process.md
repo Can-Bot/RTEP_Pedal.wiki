@@ -25,11 +25,18 @@ https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf
 The Raspberry Pi HAT+ specification expands on the HAT format which was created as a system for anyone to create their own PCB to attach to the RPi's 40-pin header and retain compatibility with different boards. HATs using this standard must connect to the 40-pin header, have at least one mounting hole that matches with the Pi, and contain an EEPROM to store board info. 
 As this PCB is large in comparison to a RPi, all four mounting holes are passed through. Additionally, a female connector is on the underside for connecting to the Pi, and a male header on the topside which allows for connecting additional HATs. While a specification exists for stacking HATs such as this, these "stackable" boards must only connect to the `ID` pins which means no I2S or I2C.
 
-### Power Architecture
-The Raspberry Pi 5 can supply up to x @5V and x @3.3V.
 ### I/O Expander
-### CODEC Connections
+<img width="833" alt="image" src="https://github.com/user-attachments/assets/82eb29b6-1aaa-4d08-9b65-cc9f44754e8f" />
+The 16-bit I/O expander contains two 8-bit banks of GPIO, where each can have separate interrupts. These interrupt pins are connected directly to GPIO17 and 27 on the RPi. Each encoder's "switch pin is connected to the relevant bank B pin meaning that pressing a switch generates interrupt 1, while rotating the encoders generate interrupt 2 as they are all connected in bank A.
 
+### CODEC Connections
+<img width="608" alt="image" src="https://github.com/user-attachments/assets/b667eaaf-63bd-426d-af8a-41afb6f647d5" />
+Following the default configuration of the breakout board, 5V is supplied to VIN which supplies SPKVDD and AVDD, and 3V3 which supplies the digital circuitry. Since the pedal is unlikely to be connected directly to speakers, the headphone output was used which is a lower voltage signal closer to line out.
+I2C is connected to the RPi to allow for changes to registers for configuration and I2S is connected for the audio stream in and out of the CODEC.
+
+### Debug Capabilities
+Since something always goes wrong, various headers are included to make debugging easier. Separate headers are included for access to power, I2C, I2S, and the write-protect jumper can be connected to enable writing to the EEPROM.
+![Image showing the header pinout on the PCB](https://github.com/Can-Bot/RTEP_Pedal/blob/main/images/Hardware/PCB_headers.png)
 
 ## Testing
 ### Audio Testing (Harvey and Alex)
@@ -41,6 +48,8 @@ dtoverlay=wm8960-soundcard
 ```
 When using aplay and arecord to test the audio playback and recording functionality, valid I2S data was detected in both directions to and from the CODEC, however no audio was heard at the 3.5mm output. Both left and right output pins were held at -1.86V as shown below, indicating some sort of hardware failure.
 ![Image of Oscilloscope showing -1.86V on CODEC headphone outputs](https://github.com/Can-Bot/RTEP_Pedal/blob/main/images/Hardware/CODEC_HPout.jpeg)
+It was found that the power connections on the schematic were incorrect (AVDD disconnected and regulator not enabled), but fixing these issues unfortunately did not result in usable audio.
+
 At this point, less than a week remained before the deadline due to parts shipment being delayed by a month, so audio recording and playback shifted to the USB audio interface method which is less elegant, but also less error-prone with time running thin. If time allows before the demonstration, additional work will be done to try and get the CODEC working, but this is low priority as the code will be virtually identical for any ALSA output of equal sample rate.
 
 A Lexicon Alpha audio interface was plugged into the RPi with a USB cable and a guitar was plugged into the instrument output. Using the command `arecord -D hw:2,0 -f cd | aplay -D hw:2,0` which plays on audio device 2 (the audio interface) at CD quality. This proved that input and output was functional but the latency was significant, being in the hundreds of milliseconds. This latency was minimised by reducing the buffer size to the point where the effect on audio quality was neglible but with much lower latency.
