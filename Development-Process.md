@@ -18,13 +18,15 @@ Ultimately, it was decided that I2S audio would be used. This serial protocol is
 Since CODEC packages are small and Glasgow University's PCB manufacturing is limited, the Wolfson (now Cirrus Logic) WM8960 stereo CODEC was selected as Sparkfun sells a breakout board which contains a clock and expands the necessary pins to standard 2.54mm pitch which is easy to solder and probe.
 
 ## PCB Design
-
+The Schematic and PCB are available in [Schematics/](https://github.com/Can-Bot/RTEP_Pedal/tree/main/Schematics) as a KiCAD 9.0 project.
+![PCB ](https://github.com/Can-Bot/RTEP_Pedal/blob/main/images/Hardware/PCB_nocaption.png)
 ### Pi HAT+ Standard
 https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf
 The Raspberry Pi HAT+ specification expands on the HAT format which was created as a system for anyone to create their own PCB to attach to the RPi's 40-pin header and retain compatibility with different boards. HATs using this standard must connect to the 40-pin header, have at least one mounting hole that matches with the Pi, and contain an EEPROM to store board info. 
 As this PCB is large in comparison to a RPi, all four mounting holes are passed through. Additionally, a female connector is on the underside for connecting to the Pi, and a male header on the topside which allows for connecting additional HATs. While a specification exists for stacking HATs such as this, these "stackable" boards must only connect to the `ID` pins which means no I2S or I2C.
 
 ### Power Architecture
+The Raspberry Pi 5 can supply up to x @5V and x @3.3V.
 ### I/O Expander
 ### CODEC Connections
 
