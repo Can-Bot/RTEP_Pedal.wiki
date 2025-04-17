@@ -2,6 +2,7 @@
 For any guitar pedal, audio must be sent in, processed depending on a user's chosen settings and then output again. These user inputs (rotary encoders), user outputs (display), and audio in/out must be connected to the Raspberry Pi 5 (RPi) via the 40-pin header.
 
 ## Planning
+![Diagram showing hardware configuration with stacked boards.](https://github.com/Can-Bot/RTEP_Pedal/blob/main/images/Hardware/HW_I2Sflow.png)
 ### User Interface
 Since the functionality of the pedal from the beginning was nebulous, it was important to have a configurable interface that can adapt to the features that are added. To achieve this, it was decided that a set of rotary encoders with a GUI on a display would allow for many functions on each encoder and clear communication of what the controls do.
 
@@ -17,16 +18,35 @@ Ultimately, it was decided that I2S audio would be used. This serial protocol is
 Since CODEC packages are small and Glasgow University's PCB manufacturing is limited, the Wolfson (now Cirrus Logic) WM8960 stereo CODEC was selected as Sparkfun sells a breakout board which contains a clock and expands the necessary pins to standard 2.54mm pitch which is easy to solder and probe.
 
 ## PCB Design
+
+### Pi HAT+ Standard
+https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf
+The Raspberry Pi HAT+ specification expands on the HAT format which was created as a system for anyone to create their own PCB to attach to the RPi's 40-pin header and retain compatibility with different boards. HATs using this standard must connect to the 40-pin header, have at least one mounting hole that matches with the Pi, and contain an EEPROM to store board info. 
+As this PCB is large in comparison to a RPi, all four mounting holes are passed through. Additionally, a female connector is on the underside for connecting to the Pi, and a male header on the topside which allows for connecting additional HATs. While a specification exists for stacking HATs such as this, these "stackable" boards must only connect to the `ID` pins which means no I2S or I2C.
+
 ### Power Architecture
 ### I/O Expander
 ### CODEC Connections
 
+
 ## Testing
-### Audio Testing
+### Audio Testing (Harvey and Alex)
+The WM8960 CODEC has an ALSA SoC Audio driver integrated in Linux which allows control and I/O using ALSA which handles the device configuration and control. In order to communicate with this driver, I2C (for control of the CODEC settings) and I2S (for the audio stream) must be enabled in the boot configuration and the overlay for the WM8960 selected. The below lines were added (or uncommented if already present) to the /boot/firmware/config.txt file.
+```shell
+dtparam=i2c_arm=on
+dtparam=i2s=on
+dtoverlay=wm8960-soundcard
+```
+When using aplay and arecord to test the audio playback and recording functionality, valid I2S data was detected in both directions to and from the CODEC, however no audio was heard at the 3.5mm output. Both left and right output pins were held at -1.86V as shown below, indicating some sort of hardware failure.
+![Image of Oscilloscope showing -1.86V on CODEC headphone outputs](https://github.com/Can-Bot/RTEP_Pedal/blob/main/images/Hardware/CODEC_HPout.jpeg)
+At this point, less than a week remained before the deadline due to parts shipment being delayed by a month, so audio recording and playback shifted to the USB audio interface method which is less elegant, but also less error-prone with time running thin. If time allows before the demonstration, additional work will be done to try and get the CODEC working, but this is low priority as the code will be virtually identical for any ALSA output of equal sample rate.
 
-### Screen Testing
+A Lexicon Alpha audio interface was plugged into the RPi with a USB cable and a guitar was plugged into the instrument output. Using the command `arecord -D hw:2,0 -f cd | aplay -D hw:2,0` which plays on audio device 2 (the audio interface) at CD quality. This proved that input and output was functional but the latency was significant, being in the hundreds of milliseconds. This latency was minimised by reducing the buffer size to the point where the effect on audio quality was neglible but with much lower latency.
 
-### Encoder Testing
+### Screen Testing (Murray)
+Waveshare hosts a wiki for the chosen display at https://www.waveshare.com/wiki/2.23inch_OLED_HAT which contains c demo code for the RPi. When built, this was plug-and-play and development on the GUI could be started. 
+
+### Encoder Testing (Nicolas)
 
 # Software
 ## Planning
