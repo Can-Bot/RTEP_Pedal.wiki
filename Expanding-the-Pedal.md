@@ -2,11 +2,11 @@ The **SHRED Pedal** is designed to be **modular** and **extensible**, allowing y
 
 ---
 
-## 🧠 Digital Effects
+## Digital Effects
 
 Digital effects are modular signal processors that inherit from the `Effect` interface. Each effect processes audio samples independently and can be configured at runtime through the `assets/config.cfg` file.
 
-### ✅ To Add a New Digital Effect
+### To Add a New Digital Effect
 
 Follow these steps to implement and integrate your effect:
 
@@ -38,10 +38,10 @@ Follow these steps to implement and integrate your effect:
 
 ---
 
-## 🔧 Advantages of This Architecture
+## Advantages of This Architecture
 
-- 🔄 **Hot-swapping** of effect chains with zero downtime
-- 🧱 **Modular** C++ design using interfaces and factories
-- 💡 **Dynamic configuration** via `config.cfg` (ideal for web UI control or presets)
-- 🧪 **Testable**: Effects are independently unit-tested
-- ⚡ **Real-time friendly**: Pre-allocated memory and lock-free runtime signal path
+- **Hot-swapping** of effect chains with zero downtime
+- **Modular** C++ design using interfaces and factories
+- **Dynamic configuration** via `config.cfg` (ideal for web UI control or presets)
+- **Testable**: Effects are independently unit-tested
+- **Real-time friendly**: Pre-allocated memory and lock-free runtime signal path
