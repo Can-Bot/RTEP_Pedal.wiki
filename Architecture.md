@@ -4,6 +4,8 @@ Since the CODEC does not yet function reliably, a USB sound card is connected to
 
 # Software Architecture
 
+![Software Class Diagram](https://github.com/Can-Bot/RTEP_Pedal/blob/main/images/Software/code_diagram.drawio.png)
+
 ## Design Patterns Used
 
 1. Strategy Pattern
