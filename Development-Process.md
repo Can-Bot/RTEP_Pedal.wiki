@@ -59,7 +59,62 @@ Waveshare hosts a wiki for the chosen display at https://www.waveshare.com/wiki/
 
 ### Encoder Testing (Nicolas)
 
-# Software
+
+# Software Development Process
+
+The development of the Real-Time Harmoniser Pedal followed a structured and collaborative process, aligning closely with industry best practices and real-time embedded system principles.
+
+---
+
 ## Planning
+
+To ensure efficient workload distribution and high cohesion, the team leveraged the project's software architecture to assign clear responsibilities:
+
+- **Djan**: Developed the `DigitalSignalChain`, implemented standard effects (Gain, Fuzz, OctaveDoubler), handled configuration loading, and led the testing infrastructure.
+- **Alex**: Engineered the `Harmonizer` DSP module and designed audio input/output pipelines.
+- **Harvey**: Supported the implementation of audio drivers and interfacing with ALSA for real-time audio I/O.
+- **Nicolas**: Implemented encoder input handling and system-side UI interaction logic.
+- **Murray**: Developed the user interface and display logic for the OLED screen.
+
+**Agile Development**:
+- The team used **biweekly scrums** to assess progress and reassign tasks based on blockers or emerging needs.
+- **GitHub Issues** and **Milestones** were used to track tasks and document feature completion, ensuring transparency and traceability.
+
+---
+
 ## Design
+
+The architecture was purpose-built to align with real-time programming best practices and maximise scores per the RTES course marking scheme. Key decisions include:
+
+- **Modular Class Hierarchies** using polymorphism and an `EffectFactory` for runtime extensibility.
+- **Double-buffered hot-swappable signal chains** for zero-downtime configuration reloads.
+- **No dynamic memory allocation** in real-time paths, pre-allocating buffers and avoiding STL containers during audio processing.
+- **Thread safety** achieved with atomic state flags and design-level lock avoidance.
+
+---
+
 ## Testing
+
+The project included a **multi-layered testing strategy**:
+
+- **Unit Tests**:
+  - Implemented using GoogleTest and available under `src/test/unit_tests`.
+  - All effects and DSP modules were tested in isolation with both value and behaviour checks.
+
+- **Integration & Functional Testing**:
+  - A test harness (`func_test`) simulates full sample-by-sample pipeline processing with mock I/O modules.
+  - Coverage includes configuration parsing, chain switching, and chained effect application.
+
+- **Continuous Integration (CI)**:
+  - GitHub Actions was used to automatically:
+    - Build the system
+    - Run all unit and functional tests
+    - Lint and validate code consistency
+    - Upload build artifacts and logs
+
+---
+
+This structured, test-driven, and collaborative approach ensured that the software remained stable, scalable, and real-time capable throughout the development cycle.
+
+
+
