@@ -11,7 +11,7 @@ Before proceeding, make sure you have:
 
 ---
 
-## 🧰 Hardware Needed
+## Hardware Needed
 
 This project is designed to run on embedded systems with real-time constraints.
 
@@ -25,7 +25,7 @@ To deploy it on a Raspberry Pi:
 
 ---
 
-## 💻 Software Setup
+## Software Setup
 
 The recommended way to get started on **any Linux system** (including Raspberry Pi) is by using the provided setup script:
 
@@ -49,7 +49,7 @@ This script installs all the necessary packages, including:
 - `cmake`, `clang-tidy`, `g++`, and more
 - Clones the Signalsmith Stretch DSP library
 
-> 🧼 This script is **idempotent** — safe to run multiple times.
+> This script is **idempotent** — safe to run multiple times.
 
 ### 3. Build the Project
 
