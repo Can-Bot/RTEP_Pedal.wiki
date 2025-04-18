@@ -1,6 +1,6 @@
 # S.H.R.E.D. Pedal
 
-Introducing the S.H.R.E.D. Pedal, the new modular, accessible, open-source audio effects system!  
+Introducing the Smart Harmonising & Real-Time Effects Device (S.H.R.E.D.) Pedal, a.k.a. the "Shreddle", the new modular, accessible, open-source audio effects system!  
 
 **If building the S.H.R.E.D. Pedal, head to the [Getting Started] page.**
 
