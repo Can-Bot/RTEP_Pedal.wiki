@@ -75,4 +75,4 @@ Or clean everything and run fresh:
 
 ---
 
-That's it! You’re ready to begin processing audio in real-time. For usage examples and chain configuration, visit the **![Getting Started](https://github.com/Can-Bot/RTEP_Pedal/wiki/Expanding-the-Pedal)** wiki page.
+That's it! You’re ready to begin processing audio in real-time. For usage examples and chain configuration, visit the **[Getting Started](https://github.com/Can-Bot/RTEP_Pedal/wiki/Expanding-the-Pedal)** wiki page.
