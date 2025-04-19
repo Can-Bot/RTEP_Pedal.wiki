@@ -2,7 +2,7 @@
 
 Introducing the Smart Harmonising & Real-Time Effects Device (S.H.R.E.D.) Pedal, a.k.a. the "Shreddle", the new modular, accessible, open-source audio effects system!  
 
-**If building the S.H.R.E.D. Pedal, head to the [Getting Started] page.**
+**If building the S.H.R.E.D. Pedal, head to the [Getting Started](https://github.com/Can-Bot/RTEP_Pedal/wiki/Getting-Started) page.**
 
 ## What is the S.H.R.E.D. Pedal?
 
@@ -40,7 +40,7 @@ Public demo day | ~23 Apr 2025 | ⏳ Upcoming
 Member | Role | Programme
 -- | -- | --
 Djan Tanova | Systems Architect | ESE
-Harvey McBurney | Audio I/O, ALSA & CODEC Config | EwM
+Harvey McBurney | Hardware, ALSA & CODEC Config | EwM
 Alex Lake | DSP & Harmoniser | ESE
 Nicolas Viale | UI Logic & Config System | EwM
 Murray McGinley | Display & UX I/O | EwM
