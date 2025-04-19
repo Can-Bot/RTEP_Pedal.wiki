@@ -12,10 +12,11 @@
 | Female 20x2 2.54mm (RPi GPIO) Header | 1 |
 | See required passives on schematic |
 
-* Not required for base functionality.
-** Not required if using external USB sound card.
+*Not required for base functionality.
 
-# Schematic
+**Not required if using external USB sound card.
 
+# Precautions
 
-# Assembly
+* If using an EEPROM chip, ensure that the jumper is only shorted when rewriting memory, otherwise leave disconnected.
+* Ensure that all HATs are firmly placed on the Raspberry Pi before applying power.
