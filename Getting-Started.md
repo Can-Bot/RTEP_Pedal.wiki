@@ -75,4 +75,4 @@ Or clean everything and run fresh:
 
 ---
 
-That's it! You’re ready to begin processing audio in real-time. For usage examples and chain configuration, visit the **Usage** wiki page.
+That's it! You’re ready to begin processing audio in real-time. For usage examples and chain configuration, visit the **Getting Started** wiki page.
