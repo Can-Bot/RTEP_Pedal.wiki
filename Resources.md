@@ -13,6 +13,11 @@ https://github.com/berndporr/libgpiod_event_demo/tree/main
 
 Example Code by Bernd Porr to implement a non-blocking interrupt handler from a Raspberry Pi GPIO pin.
 
+# IIR1
+https://github.com/berndporr/iir1
+
+High performance, real-time, C++ filter library based on the IIR architecture.
+
 # Waveshare OLED Display
 https://www.waveshare.com/wiki/2.23inch_OLED_HAT
 
