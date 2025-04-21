@@ -45,7 +45,7 @@ Member | Role | Programme
 Djan Tanova | Systems Architect | ESE
 Harvey McBurney | Hardware, ALSA & CODEC Config | EwM
 Alex Lake | DSP & Harmoniser | ESE
-Nicolas Viale | UI Logic & Config System | EwM
+Nicolas Viale | PCB, Hardware, & UI Logic | EwM
 Murray McGinley | Display & UX I/O | EwM
 
 ## Public Relations
