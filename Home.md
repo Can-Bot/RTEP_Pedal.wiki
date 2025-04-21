@@ -32,7 +32,7 @@ Milestone | Date | Status
 -- | -- | --
 Initial pitch | 5 Feb 2025 | ✅ Done
 Mid-term prototype | March 2025 | ✅ Done
-Final GitHub release | 21 Apr 2025 | ⏳ Upcoming
+Final GitHub release | 21 Apr 2025 | ✅ Done
 Public demo day | ~23 Apr 2025 | ⏳ Upcoming
 
 ## Team 32
