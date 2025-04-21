@@ -8,6 +8,11 @@ https://github.com/brgl/libgpiod
 
 C library for GPIO handling.
 
+# libgpiod Event Demo
+https://github.com/berndporr/libgpiod_event_demo/tree/main
+
+Example Code by Bernd Porr to implement a non-blocking interrupt handler from a Raspberry Pi GPIO pin.
+
 # Waveshare OLED Display
 https://www.waveshare.com/wiki/2.23inch_OLED_HAT
 
