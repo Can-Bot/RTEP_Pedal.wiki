@@ -53,6 +53,11 @@ If you are interested in trying out the Shreddle for yourself, you'll have to ch
 
 <a href="https://www.instagram.com/p/DItsbQwN1nq/" target="_blank">Check out some of our Shreddle Soundscapes!</a>
 
+
+
+<a href="https://medium.com/@alexander.lake29/using-alsa-and-signalsmith-stretch-for-real-time-harmonisation-cd90e8974c74">Also have a read of our medium blog on Alsa and Signalsmith Harmonisers!</a>
+
+
 Our channel has ammassed a small following, with all of our posts so far reaching into the hundreds of views. The account was shared with friends, but has also been viewed by hundreds of people who we did not know before, demonstrating the product's wide appeal.
 
 
