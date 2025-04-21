@@ -45,6 +45,19 @@ Alex Lake | DSP & Harmoniser | ESE
 Nicolas Viale | UI Logic & Config System | EwM
 Murray McGinley | Display & UX I/O | EwM
 
+## Public Relations
+
+If you are interested in trying out the Shreddle for yourself, you'll have to check out our social media channel! We're always happy to communicate with potential users.
+
+<a href="https://www.instagram.com/p/DIq__B7N3gi/" target="_blank">Check out our demo on instagram!</a>
+
+<a href="https://www.instagram.com/p/DItsbQwN1nq/" target="_blank">Check out some of our Shreddle Soundscapes!</a>
+
+Our channel has ammassed a small following, with all of our posts so far reaching into the hundreds of views. The account was shared with friends, but has also been viewed by hundreds of people who we did not know before, demonstrating the product's wide appeal.
+
+
+
+
 ## Summary 
 
 The Real-Time Harmoniser exemplifies a professional-grade embedded system project, meeting all ENG5220 marking criteria:
