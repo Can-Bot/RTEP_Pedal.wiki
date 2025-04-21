@@ -116,5 +116,18 @@ The project included a **multi-layered testing strategy**:
 
 This structured, test-driven, and collaborative approach ensured that the software remained stable, scalable, and real-time capable throughout the development cycle.
 
+---
+
+## Harmonisation
+
+The primary feature of this guitar harmoniser is the harmoniser itself. Harmonisation was done inside the harmoniser object, creating harmonies through pitch shifting samples directly from a PCM in the form of an ALSA buffer. The audio samples are retrieved from ALSA in real-time, processed for pitch shifting, and then output back to the ALSA buffer.
+
+The pitch shifting processing was done with the help of the signalsmith-stretch library; By providing the desired semitone shift, a wav file can be pitch shifted by a certain number of semitones. Initially the process was to convert ALSA buffers into WAV files, pitch shift them and then convert them back into PCM values. However the time taken converting files into wavs proved to be far too long for the pedal to maintain its real time aspect, and thus the code was then adapted to work with audio buffers instead of WAV files.
+
+![Blank Diagram (1)](https://github.com/user-attachments/assets/91aab6f4-f4ec-4439-8a88-eca6f9d15cf0)
+
+Pitch shifting a buffer once allows the pedal to work somewhat as a virtual Capo, creating an output that is transposed up or down without physically changing the fret positions on the guitar. In order to create the chorus effect, this pitch shifting algorithm was applied multiple times, with the outputs added together in order to simulate the playing of a chord, or a "Chorus". The user has the ability to choose multiple different semitone values to use, and through this they can create a wide variety of effects such as chords, harmonies or octave doubling. All of this is generated in real time; throughout the development process a cpp library known as memory tracker was used in order to determine how much time the pitch shifting took. Any delays under 1ms were classed as being real time, and even with 8 semitones added on the top of the fundamental note, delays were rarely exceeding 0.1ms. Thus, the harmonising algorithm was determined to be a real time algorithm.
+
+![S](https://github.com/user-attachments/assets/04a05101-0dc5-4e87-a806-9500d0694956)
 
 
