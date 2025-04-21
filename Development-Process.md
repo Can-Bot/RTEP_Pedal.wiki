@@ -58,7 +58,11 @@ A Lexicon Alpha audio interface was plugged into the RPi with a USB cable and a 
 Waveshare hosts a wiki for the chosen display at https://www.waveshare.com/wiki/2.23inch_OLED_HAT which contains c demo code for the RPi. When built, this was plug-and-play and development on the GUI could be started. 
 
 ### Encoder Testing (Nicolas)
+The encoders used are quadrature stepped encoders with push switches integrated. The encoder output has two pins hat change their state out of phase. The phase difference determines the direction of rotation while the push switch is a simple SPST (Single Pole Single Throw). The IO interface adds a layer of complexity, as the raspberry Pi cannot read the pin states but has to ask the IO interface to get the values over I2C. This adds a driver in-between the encoders and the encoder handler, which holds all the communication to the IO interface.
 
+The IO interface has an interrupt pin that triggers and captures the state of all pins when one pin changes its state. The encoder handler hence holds the interrupt handler and does two things, figure out what pin caused the interrupt and what action should be set to the UI handler. The push switches are straight forward to interpret (on/off) while the encoders need the two pins compared to understand the phase difference and decide the direction of rotation.
+
+The final implementation is a software debounce, as the rotary encoders are quite noisy and their pins are unstable. When the interrupt triggers, it is directly disabled to not trigger from the noise. It then figures out the action, and finally triggers a one-shot timer of around 1 millisecond that re-enables the interrupt at the end of the debounce time.
 
 # Software Development Process
 
