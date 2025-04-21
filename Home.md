@@ -4,6 +4,9 @@ Introducing the Smart Harmonising & Real-Time Effects Device (S.H.R.E.D.) Pedal,
 
 **If building the S.H.R.E.D. Pedal, head to the [Getting Started](https://github.com/Can-Bot/RTEP_Pedal/wiki/Getting-Started) page.**
 
+![Purple and Orange Gradient Synthwave Instagram Post Feed (2)](https://github.com/user-attachments/assets/88356f71-0038-455c-878e-24e934761fe9)
+
+
 ## What is the S.H.R.E.D. Pedal?
 
 The S.H.R.E.D. Pedal is a modular audio processing system designed as a compact musical pedal. It applies real-time digital signal processing (DSP) to incoming audio and applies audio effects such as generating harmonised output (e.g., pitch-shifting and polyphonic intervals). Designed for musicians, the device runs on a Raspberry Pi 4/5 and is implemented in C++11 using event-driven, object-oriented, multi-threaded programming.
